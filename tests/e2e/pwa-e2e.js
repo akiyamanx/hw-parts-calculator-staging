@@ -14,7 +14,7 @@ const rec = (n, ok, d) => { results.push({ n, ok, d }); console.log((ok ? "  OK 
   const page = await ctx.newPage();
   const errs = []; page.on("pageerror", (e) => errs.push(String(e)));
   await page.setRequestInterception(true);
-  page.on("request", (rq) => { const u = rq.url(); if (/^https?:\/\/(127\.0\.0\.1|localhost)/.test(u) || u.startsWith("data:")) rq.continue(); else rq.respond({ status: 200, contentType: "text/javascript", body: "" }); });
+  page.on("request", (rq) => { const u = rq.url(); if (/^https?:\/\/(127\.0\.0\.1|localhost|akiyamanx\.github\.io)/.test(u) || u.startsWith("data:")) rq.continue(); else rq.respond({ status: 200, contentType: "text/javascript", body: "" }); });
   // 1) index.html の転送と #gdoc= を保つ
   await page.goto(BASE + "index.html?x=1#gdoc=abc", { waitUntil: "load" }); await wait(800);
   const u1 = new URL(page.url());

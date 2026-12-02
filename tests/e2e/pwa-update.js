@@ -10,7 +10,7 @@ let bad = 0; const R = (n, ok, d) => { if (!ok) bad++; rec(n, ok, d); };
   const browser = await puppeteer.launch({ executablePath: CHROME, args: ["--no-sandbox", "--disable-gpu"], headless: "new" });
   let page;
   const open = async () => { if (page) await page.close(); page = await browser.newPage(); await page.setRequestInterception(true);
-    page.on("request", (rq) => { const u = rq.url(); if (/^https?:\/\/(127\.0\.0\.1|localhost)/.test(u) || u.startsWith("data:")) rq.continue(); else rq.respond({ status: 200, contentType: "text/javascript", body: "" }); }); return page; };
+    page.on("request", (rq) => { const u = rq.url(); if (/^https?:\/\/(127\.0\.0\.1|localhost|akiyamanx\.github\.io)/.test(u) || u.startsWith("data:")) rq.continue(); else rq.respond({ status: 200, contentType: "text/javascript", body: "" }); }); return page; };
   await open();
   const html = DIR + "/hw-parts-calculator.html", js = DIR + "/js/app-storage.js";
   const html0 = fs.readFileSync(html, "utf8"), js0 = fs.readFileSync(js, "utf8");

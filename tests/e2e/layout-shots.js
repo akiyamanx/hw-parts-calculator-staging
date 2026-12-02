@@ -54,7 +54,7 @@ function coverCheck(page, scopeSel, oursOnly) {
     const errs = []; page.on("pageerror", (e) => errs.push(String(e)));
     // Google へは行かない(架空の環境): gsi は空のスクリプトで返す
     await page.setRequestInterception(true);
-    page.on("request", (rq) => { const u = rq.url(); if (/^https?:\/\/(127\.0\.0\.1|localhost)/.test(u)) rq.continue(); else if (u.startsWith("data:")) rq.continue(); else rq.respond({ status: 200, contentType: "text/javascript", body: "" }); });
+    page.on("request", (rq) => { const u = rq.url(); if (/^https?:\/\/(127\.0\.0\.1|localhost|akiyamanx\.github\.io)/.test(u)) rq.continue(); else if (u.startsWith("data:")) rq.continue(); else rq.respond({ status: 200, contentType: "text/javascript", body: "" }); });
     await page.goto(BASE); await wait(300);
     await page.evaluate((hw) => { localStorage.setItem("hwParts.workState.v1", JSON.stringify(hw)); localStorage.setItem("hwParts.printParties.v1", JSON.stringify({ title: "架空の集計タイトル", to: "架空の宛先", fromName: "架空の発行元", fromAddr: "架空の住所" })); }, HW);
     await page.reload({ waitUntil: "domcontentloaded" }); await wait(500);

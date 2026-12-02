@@ -297,3 +297,47 @@ test("checkpoint: オフラインの編集時刻を残し、再接続後に後�
     assert.equal(A.findMat(801).qty, 7);
     assert.equal(B.findMat(801).qty, 7);
 });
+
+test("書類を追加で読み込む形の書類と、別端末の別項目の変更が両方残る", async () => {
+    const drive = makeDrive();
+    const imported = {
+        id: "d-imported-fic",
+        kind: "estimate",
+        fromId: null,
+        savedAt: "2026-11-30T23:31:35.000Z",
+        title: "架空の追加見積",
+        issueDate: "2026-11-30",
+        validUntil: "2026-12-31",
+        dueDate: "",
+        client: { name: "架空商店B", honorific: "御中", contact: "", address: "" },
+        lines: [{ id: "l-imp", type: "item", mid: 801, name: "架空エルボ", size: "20A", unit: "個", qty: 2, price: 11, taxRate: 10 }],
+        note: "追加で読み込んだ架空の書類",
+        round: "floor"
+    };
+    const A = device(ID_A, drive, seedOf({
+        hwMats: [mat(801)],
+        genMats: [mat(801, { name: "一般の架空部材" })],
+        docs: [imported],
+        settings: { v: 1, company: { name: "架空工務店A", person: "", postal: "", address: "", tel: "", fax: "", email: "", bank: "", logo: "" }, invoiceReg: "T1234567890123", round: "floor" }
+    }));
+    const B = device(ID_B, drive, seedOf({
+        hwMats: [mat(801)],
+        genMats: [mat(801, { name: "一般の架空部材" })],
+        docs: [doc("d-local-b", { title: "端末Bの架空見積" })],
+        settings: { v: 1, company: { name: "架空工務店A", person: "", postal: "", address: "", tel: "", fax: "", email: "", bank: "", logo: "" }, invoiceReg: "T1234567890123", round: "floor" }
+    }));
+    await settle(A, B);
+    B.tick(2);
+    B.editMat(801, { qty: 4 });
+    await settle(A, B);
+    const idsA = A.docs().map(d => d.id).sort();
+    const idsB = B.docs().map(d => d.id).sort();
+    assert.deepEqual(idsA, ["d-imported-fic", "d-local-b"]);
+    assert.deepEqual(idsB, ["d-imported-fic", "d-local-b"]);
+    const imp = A.docs().find(d => d.id === "d-imported-fic");
+    assert.equal(imp.title, "架空の追加見積");
+    assert.equal(imp.note, "追加で読み込んだ架空の書類");
+    assert.equal(imp.kind, "estimate");
+    assert.equal(A.findMat(801).qty, 4);
+    assert.equal(B.findMat(801).qty, 4);
+});

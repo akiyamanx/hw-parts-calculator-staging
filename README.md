@@ -3,9 +3,9 @@
 > 🦋 **葵ちゃんへ**：在庫を一緒に数えるときは [docs/AOI_INVENTORY_GUIDE.md](docs/AOI_INVENTORY_GUIDE.md) を見てね（取り込みファイルの作り方）。
 > 一般見積りモードの仕様（第1歩）は [docs/general-mode-spec.md](docs/general-mode-spec.md)。
 
-**本番は v2.0**（https://akiyamanx.github.io/hw-parts-calculator/ ）。起動時に「HW部材集計」か「一般見積り・請求書」を選べます。一般モードでは、見積書・請求書の作成と「書類を追加で読み込む」が使えます。
+**本番は v2.1**（https://akiyamanx.github.io/hw-parts-calculator/ 、Googleドライブ同期入り）。起動時に「HW部材集計」か「一般見積り・請求書」を選べます。一般モードでは、見積書・請求書の作成と「書類を追加で読み込む」が使えます。
 
-**お試し版（このリポジトリ / `hw-parts-calculator-staging`、画面表示 v2.1-stg）**: 今の本番の上に、Googleドライブで複数端末の自動同期を載せています。本番のURL・保存データ・Drive上の業務Proデータには触れません。使い方は [docs/drive-sync.md](docs/drive-sync.md)。**この内容を本番の main にマージしないでください。**
+**お試し版（このリポジトリ / `hw-parts-calculator-staging`、画面表示 v2.2-stg）**: 本番 v2.1 と同じ中身の上に、①同期の帯をやめて小さな「☁ 同期ボタン」にした（画面を隠さない）、②「ホーム画面に追加」でインストールできるようにした（manifest＋サービスワーカー、名前は「見積り・請求書（お試し）」）、を載せています。本番のURL・保存データ・Drive上の業務Proデータには触れません。使い方は [docs/drive-sync.md](docs/drive-sync.md)、インストールは [docs/pwa-install.md](docs/pwa-install.md)。**本番へは、アキヤさんの GO のあとに移します（このリポジトリを本番にマージしない）。**
 
 ---
 HYPER Water（HW）の設置工事で使った部材と数量を集計し、特定顧客送付用の集計表（PDF）まで出力できる、スマホ向けの単一HTMLアプリ。
@@ -33,7 +33,8 @@ HYPER Water（HW）の設置工事で使った部材と数量を集計し、特�
 | ファイル | 内容 |
 |---|---|
 | `hw-parts-calculator.html` | アプリ本体（本番の機能に、お試し版の同期を載せたもの） |
-| `js/` | お試し版の Drive 同期モジュール（本番 main にはまだ入れない） |
+| `js/` | Drive 同期モジュールと同期ボタンの画面 |
+| `manifest.webmanifest` / `sw.js` / `icons/` | インストール用（お試し版専用の名前・id・scope） |
 | `docs/drive-sync.md` | 同期の使い方 |
 
 ## バージョン

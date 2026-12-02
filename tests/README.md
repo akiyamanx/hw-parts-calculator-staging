@@ -14,3 +14,12 @@ NODE_PATH=/path/to/node_modules node tests/general-mode.js
 ```bash
 node --test tests/data-sync.cjs tests/app-storage.cjs tests/drive-adapter.cjs
 ```
+
+`pwa-sw.cjs`（`node --test` に含まれる）は、インストール用のサービスワーカー（`sw.js`）と manifest の約束（別オリジン・フォルダ外は触らない／ネット優先／古い控えを消す／版の一致）を確認します。
+
+`tests/e2e/` は Chrome を使う確認です（puppeteer-core。`NODE_PATH` と `CHROME` を指定）。`server.js` は GitHub Pages に似せた静的サーバー（max-age=600）です。
+```bash
+node tests/e2e/server.js "$PWD" 8765 /hw-parts-calculator-staging/ &
+node tests/e2e/layout-shots.js http://127.0.0.1:8765/hw-parts-calculator-staging/hw-parts-calculator.html /tmp/shots stg   # 同期ボタンが画面を隠さないか＋スクショ
+node tests/e2e/pwa-e2e.js http://127.0.0.1:8765/hw-parts-calculator-staging/ http://127.0.0.1:8765/other-app/               # installable 判定・オフライン・scope
+```

@@ -1,0 +1,20 @@
+{
+  "id": "/hw-parts-calculator-staging/",
+  "name": "見積り・請求書（お試し）",
+  "short_name": "見積請求(お試し)",
+  "description": "見積り・請求書とHW部材集計のお試し版（本番とは別のアプリ・別のデータ）",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/hw-parts-calculator-staging/hw-parts-calculator.html",
+  "scope": "/hw-parts-calculator-staging/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e9eff1",
+  "theme_color": "#0a9396",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

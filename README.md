@@ -1,11 +1,11 @@
-# HW部材集計アプリ / 見積り・請求書
+# HW部材集計アプリ / COCOMI見積り・請求書
 
 > 🦋 **葵ちゃんへ**：在庫を一緒に数えるときは [docs/AOI_INVENTORY_GUIDE.md](docs/AOI_INVENTORY_GUIDE.md) を見てね（取り込みファイルの作り方）。
 > 一般見積りモードの仕様（第1歩）は [docs/general-mode-spec.md](docs/general-mode-spec.md)。
 
-**本番は v2.1**（https://akiyamanx.github.io/hw-parts-calculator/ 、Googleドライブ同期入り）。起動時に「HW部材集計」か「一般見積り・請求書」を選べます。一般モードでは、見積書・請求書の作成と「書類を追加で読み込む」が使えます。
+**本番は v2.2**（https://akiyamanx.github.io/hw-parts-calculator/ 、Googleドライブ同期入り。インストール対応済み。アプリ名のシリーズ化はまだ）。起動時に「HW部材集計」か「一般見積り・請求書」を選べます。一般モードでは、見積書・請求書の作成と「書類を追加で読み込む」が使えます。
 
-**お試し版（このリポジトリ / `hw-parts-calculator-staging`、画面表示 v2.2-stg）**: 本番 v2.1 と同じ中身の上に、①同期の帯をやめて小さな「☁ 同期ボタン」にした（画面を隠さない）、②「ホーム画面に追加」でインストールできるようにした（manifest＋サービスワーカー、名前は「見積り・請求書（お試し）」）、を載せています。本番のURL・保存データ・Drive上の業務Proデータには触れません。使い方は [docs/drive-sync.md](docs/drive-sync.md)、インストールは [docs/pwa-install.md](docs/pwa-install.md)。**本番へは、アキヤさんの GO のあとに移します（このリポジトリを本番にマージしない）。**
+**お試し版（このリポジトリ / `hw-parts-calculator-staging`、画面表示 v2.3-stg）**: 本番 v2.2 と同じ中身の上に、アプリ名を「COCOMI見積り・請求書」（略称「COCOMI見積」、インストール名は「COCOMI見積り・請求書（お試し）」）、モード選択のカードに「COCOMI WORKS」の見出しを載せています。v2.2-stg までの同期ボタンとインストール対応はそのままです。本番のURL・保存データ・Drive上の業務Proデータには触れません。使い方は [docs/drive-sync.md](docs/drive-sync.md)、インストールは [docs/pwa-install.md](docs/pwa-install.md)。**本番へは、アキヤさんの GO のあとに移します（このリポジトリを本番にマージしない）。**
 
 ---
 HYPER Water（HW）の設置工事で使った部材と数量を集計し、特定顧客送付用の集計表（PDF）まで出力できる、スマホ向けの単一HTMLアプリ。

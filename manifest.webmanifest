@@ -1,8 +1,8 @@
 {
   "id": "/hw-parts-calculator-staging/",
-  "name": "見積り・請求書（お試し）",
-  "short_name": "見積請求(お試し)",
-  "description": "見積り・請求書とHW部材集計のお試し版（本番とは別のアプリ・別のデータ）",
+  "name": "COCOMI見積り・請求書（お試し）",
+  "short_name": "COCOMI見積(お試し)",
+  "description": "COCOMI WORKS シリーズの COCOMI見積り・請求書とHW部材集計のお試し版（本番とは別のアプリ・別のデータ）",
   "lang": "ja",
   "dir": "ltr",
   "start_url": "/hw-parts-calculator-staging/hw-parts-calculator.html",

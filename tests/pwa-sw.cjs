@@ -85,8 +85,8 @@ test("フォルダの中の GET はネット優先で、毎回サーバーに確
 test("ネットが返す新しい中身を、控えの古い中身より優先する(古い画面を出さない)", async () => {
     const url = SCOPE + "js/hw-data-sync-ui.js";
     const e = makeEnv({ bodies: { [url]: "NEW" } });
-    const c = e.stores.get("hwpc-staging-v2.2-stg") || new Map();
-    e.stores.set("hwpc-staging-v2.2-stg", c); c.set(url, { ok: true, status: 200, body: "OLD" });
+    const c = e.stores.get("hwpc-staging-v2.3-stg") || new Map();
+    e.stores.set("hwpc-staging-v2.3-stg", c); c.set(url, { ok: true, status: 200, body: "OLD" });
     const res = await e.fetchEvent(url);
     assert.strictEqual(res.body, "NEW");
 });
@@ -105,16 +105,16 @@ test("圏外のときだけ控えを返す。画面遷移は本体HTMLの控え�
 test("サーバーエラー(5xx)のときは控えがあれば控え、404はそのまま", async () => {
     const u5 = SCOPE + "hw-parts-calculator.html", u4 = SCOPE + "nope.html";
     const e = makeEnv({ statuses: { [u5]: 503, [u4]: 404 } });
-    const c = new Map(); e.stores.set("hwpc-staging-v2.2-stg", c); c.set(u5, { ok: true, status: 200, body: "CACHED" });
+    const c = new Map(); e.stores.set("hwpc-staging-v2.3-stg", c); c.set(u5, { ok: true, status: 200, body: "CACHED" });
     assert.strictEqual((await e.fetchEvent(u5)).body, "CACHED");
     assert.strictEqual((await e.fetchEvent(u4)).status, 404);
 });
 
 test("起動時に、このアプリの古い版の控えだけ消す。ほかのアプリの控えは残す", async () => {
-    const e = makeEnv({ existingCaches: ["hwpc-staging-v2.1-stg", "hwpc-staging-v2.2-stg", "hwpc-main-v2.1", "genchozu-v1", "culochan-pro-cache", "workbox-precache"] });
+    const e = makeEnv({ existingCaches: ["hwpc-staging-v2.1-stg", "hwpc-staging-v2.2-stg", "hwpc-staging-v2.3-stg", "hwpc-main-v2.1", "genchozu-v1", "culochan-pro-cache", "workbox-precache"] });
     await e.fire("activate");
     const keys = [...e.stores.keys()].sort();
-    assert.deepStrictEqual(keys, ["culochan-pro-cache", "genchozu-v1", "hwpc-main-v2.1", "hwpc-staging-v2.2-stg", "workbox-precache"]);
+    assert.deepStrictEqual(keys, ["culochan-pro-cache", "genchozu-v1", "hwpc-main-v2.1", "hwpc-staging-v2.3-stg", "workbox-precache"]);
     assert.ok(e.self._claimed);
 });
 
@@ -132,7 +132,8 @@ test("sw.js は保存データ(localStorage等)・Googleのホストを参照し
 
 test("manifest: 名前・id・scope・start_url・アイコン(192/512/maskable)", () => {
     const m = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8"));
-    assert.strictEqual(m.name, "見積り・請求書（お試し）");
+    assert.strictEqual(m.name, "COCOMI見積り・請求書（お試し）");
+    assert.strictEqual(m.short_name, "COCOMI見積(お試し)");
     assert.strictEqual(m.id, "/hw-parts-calculator-staging/");
     assert.strictEqual(m.scope, "/hw-parts-calculator-staging/");
     assert.ok(m.start_url.indexOf(m.scope) === 0);
@@ -145,5 +146,5 @@ test("manifest: 名前・id・scope・start_url・アイコン(192/512/maskable)
 test("index.html の転送(search/hash引き継ぎ)は変えていない", () => {
     const idx = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     assert.ok(idx.includes("location.replace('./hw-parts-calculator.html' + location.search + location.hash)"));
-    assert.strictEqual(Buffer.byteLength(idx), 1586);
+    assert.strictEqual(Buffer.byteLength(idx), 1598);
 });

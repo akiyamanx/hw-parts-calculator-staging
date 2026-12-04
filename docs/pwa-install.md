@@ -1,6 +1,6 @@
-# インストール（ホーム画面に追加）— お試し版 v2.2-stg
+# インストール（ホーム画面に追加）— お試し版 v2.3-stg
 
-Android の Chrome で、お試し版のページ（https://akiyamanx.github.io/hw-parts-calculator-staging/ ）を開き、メニューの「アプリをインストール」または「ホーム画面に追加」を押します。名前は「見積り・請求書（お試し）」で、本番とは別のアプリとして並びます。
+Android の Chrome で、お試し版のページ（https://akiyamanx.github.io/hw-parts-calculator-staging/ ）を開き、メニューの「アプリをインストール」または「ホーム画面に追加」を押します。名前は「COCOMI見積り・請求書（お試し）」（短い名前は「COCOMI見積(お試し)」）で、本番とは別のアプリとして並びます。
 
 ## 中身
 - `manifest.webmanifest`: 名前、`id` と `scope` と `start_url` はこのリポのパス（`/hw-parts-calculator-staging/`）、`display: standalone`、192/512 のアイコンと maskable、テーマ色 `#0a9396`。

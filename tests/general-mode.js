@@ -295,7 +295,7 @@ function check(name, cond, detail) {
       };
     });
     check("HW shows stock tab and count-sheet button", ui.mode === "hw" && ui.stockShown && ui.csShown);
-    check("version label is v2.4-stg", ui.ver && ui.ver.indexOf("v2.4-stg") !== -1);
+    check("version label is v2.5-stg", ui.ver && ui.ver.indexOf("v2.5-stg") !== -1);
     check("HW jobs fixture preserved", Array.isArray(ui.jobs) && ui.jobs[0] && ui.jobs[0].site === "架空現場A");
     check("no page errors", errs.length === 0, errs.join(" | "));
     await ctx.close();
